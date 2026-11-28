@@ -63,7 +63,8 @@ const ui = createUI(appRoot, {
   },
   async onCopy() {
     const msg = state.messages[activeIndex];
-    const text = applyVars(msg.body, state.vars);
+    // Saludo según la hora exacta del momento de copiar
+    const text = applyVars(msg.body, state.vars, { resolveSaludo: true });
 
     if (text.includes("‹cliente›") && !state.vars.cliente.trim()) {
       ui.showToast("Agrega el nombre del cliente");

@@ -82,16 +82,19 @@ export function migrateStaticGreeting(text) {
 
 /**
  * Reemplaza {{clave}} con el valor de vars.
- * {{saludo}} siempre se calcula por la hora local.
- * Si el valor está vacío, deja un marcador visible.
+ * {{saludo}} solo se resuelve con la hora local cuando resolveSaludo=true
+ * (al pulsar Copiar). En vista previa queda como marcador.
  */
-export function applyVars(text, vars) {
-  const computed = {
-    ...vars,
-    saludo: greetingForNow(),
-  };
+export function applyVars(text, vars, { resolveSaludo = false } = {}) {
+  const computed = { ...vars };
+  if (resolveSaludo) {
+    computed.saludo = greetingForNow();
+  }
 
   return text.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+    if (key === "saludo" && !resolveSaludo) {
+      return "‹saludo›";
+    }
     const value = computed[key];
     if (value == null || String(value).trim() === "") {
       return `‹${key}›`;
