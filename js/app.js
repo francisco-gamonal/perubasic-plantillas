@@ -1,6 +1,7 @@
 import { applyVars, DEFAULT_MESSAGES } from "./templates.js";
 import { loadState, saveState } from "./storage.js";
 import { createUI, copyText } from "./ui.js";
+import { initPwa } from "./pwa.js";
 
 const root = document.documentElement;
 const appRoot = document.getElementById("app");
@@ -84,6 +85,8 @@ const ui = createUI(appRoot, {
 });
 
 ui.render(state, activeIndex);
+
+initPwa({ onToast: (msg) => ui.showToast(msg) });
 
 // Atajos de teclado útiles en móvil con teclado externo / web
 document.addEventListener("keydown", (e) => {

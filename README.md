@@ -9,6 +9,7 @@ App web (HTML, CSS y JavaScript) para personalizar y copiar mensajes de WhatsApp
 - Edición de cada plantilla con placeholders (`{{cliente}}`, `{{asesora}}`, etc.)
 - Persistencia local en el dispositivo
 - Interfaz con Tailwind CDN + estilos propios
+- PWA instalable en el celular (acceso desde la pantalla de inicio)
 - Deploy automático a GitHub Pages
 
 ## Uso rápido
@@ -35,14 +36,26 @@ Para cambiar un texto base: **Editar texto** → guarda. Queda en este dispositi
 
 ```
 index.html
+manifest.webmanifest
+sw.js
+icons/
 css/styles.css
 js/
   app.js         # orquestación
   ui.js          # interfaz
   storage.js     # localStorage
   templates.js   # mensajes y variables por defecto
+  pwa.js         # service worker + instalar
 .github/workflows/deploy.yml
 ```
+
+## Instalar como app (PWA)
+
+1. Abre la URL en el celular (Chrome/Android o Safari/iPhone)
+2. En Android suele aparecer **Instalar**; si no, menú → “Instalar app” / “Añadir a pantalla de inicio”
+3. En iPhone: **Compartir** → **Añadir a pantalla de inicio**
+
+Tras la primera visita con red, la app puede abrirse sin recordar la URL.
 
 ## Desarrollo local
 

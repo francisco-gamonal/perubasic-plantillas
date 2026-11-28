@@ -30,8 +30,8 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir _site
-          cp index.html _site/
-          cp -R css js _site/
+          cp index.html manifest.webmanifest sw.js _site/
+          cp -R css js icons _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
