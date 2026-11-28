@@ -1,4 +1,9 @@
-import { STORAGE_KEY, createDefaultState, DEFAULT_MESSAGES } from "./templates.js";
+import {
+  STORAGE_KEY,
+  createDefaultState,
+  DEFAULT_MESSAGES,
+  migrateStaticGreeting,
+} from "./templates.js";
 
 /**
  * Carga el estado respetando siempre lo guardado en localStorage.
@@ -13,10 +18,22 @@ export function loadState() {
     const parsed = JSON.parse(raw);
     const defaults = createDefaultState();
 
-    return {
+    const state = {
       vars: { ...defaults.vars, ...(parsed.vars || {}) },
       messages: mergeMessages(defaults.messages, parsed.messages),
     };
+
+    // Migra "buen dia" / "buenas tardes" fijos a {{saludo}} sin borrar el resto
+    let changed = false;
+    state.messages = state.messages.map((m) => {
+      const body = migrateStaticGreeting(m.body);
+      if (body !== m.body) changed = true;
+      return body === m.body ? m : { ...m, body };
+    });
+
+    if (changed) saveState(state);
+
+    return state;
   } catch {
     return createDefaultState();
   }

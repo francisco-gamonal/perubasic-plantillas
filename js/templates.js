@@ -1,6 +1,7 @@
 /**
  * Plantillas por defecto y variables de personalización.
- * Placeholders: {{cliente}}, {{asesora}}, {{catalogo}}, {{url_catalogo}}, {{url_tiktok}}
+ * Placeholders: {{cliente}}, {{asesora}}, {{catalogo}}, {{url_catalogo}}, {{url_tiktok}}, {{saludo}}
+ * {{saludo}} se calcula con la hora local (no se edita en "Datos").
  */
 
 export const STORAGE_KEY = "perubasic.whatsapp.templates.v1";
@@ -19,7 +20,7 @@ export const DEFAULT_MESSAGES = [
   {
     id: "m1",
     label: "Saludo",
-    body: `Hola 👋🏻 buen dia
+    body: `Hola 👋🏻 {{saludo}}
 Te saluda {{asesora}}
  🙋🏻‍♀️`,
   },
@@ -60,13 +61,38 @@ También puedes seguirnos en TikTok. Compartimos consejos, recomendaciones y peq
   },
 ];
 
+/** Saludo según hora local del dispositivo. */
+export function greetingForNow(date = new Date()) {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 12) return "buenos días";
+  if (hour >= 12 && hour < 19) return "buenas tardes";
+  return "buenas noches";
+}
+
+/**
+ * Convierte saludos fijos antiguos a {{saludo}} sin tocar el resto del texto.
+ */
+export function migrateStaticGreeting(text) {
+  if (typeof text !== "string" || text.includes("{{saludo}}")) return text;
+  return text.replace(
+    /\bbuen(?:os)?\s+d[ií]as?\b|\bbuenas\s+tardes\b|\bbuenas\s+noches\b/gi,
+    "{{saludo}}"
+  );
+}
+
 /**
  * Reemplaza {{clave}} con el valor de vars.
+ * {{saludo}} siempre se calcula por la hora local.
  * Si el valor está vacío, deja un marcador visible.
  */
 export function applyVars(text, vars) {
+  const computed = {
+    ...vars,
+    saludo: greetingForNow(),
+  };
+
   return text.replace(/\{\{(\w+)\}\}/g, (_, key) => {
-    const value = vars[key];
+    const value = computed[key];
     if (value == null || String(value).trim() === "") {
       return `‹${key}›`;
     }

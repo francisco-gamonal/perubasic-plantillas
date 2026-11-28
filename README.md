@@ -31,6 +31,7 @@ Para cambiar un texto base: **Editar texto** → guarda. Queda en este dispositi
 | `{{catalogo}}` | Nombre del catálogo |
 | `{{url_catalogo}}` | Link del catálogo |
 | `{{url_tiktok}}` | Link de TikTok |
+| `{{saludo}}` | Según hora local: buenos días / buenas tardes / buenas noches |
 
 ## Estructura
 
