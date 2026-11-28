@@ -71,22 +71,20 @@
       </header>
 
       <section class="vars-bar" aria-label="Datos de personalización">
-        <div class="chips">
-          <div class="chip">
-            <small>Cliente</small>
-            <strong id="chip-cliente">Sin nombre</strong>
-          </div>
-          <div class="chip">
-            <small>Asesora</small>
-            <strong id="chip-asesora">Guadalupe</strong>
-          </div>
-          <div class="chip">
-            <small>Catálogo</small>
-            <strong id="chip-catalogo">Innova Schools</strong>
-          </div>
-        </div>
-        <button type="button" class="link-btn" id="btn-edit-vars">
-          Editar datos
+        <button type="button" class="vars-cta" id="btn-edit-vars">
+          <span class="vars-cta__top">
+            <span class="vars-cta__title">Datos del cliente</span>
+            <span class="vars-cta__action">Editar</span>
+          </span>
+          <span class="vars-cta__name" id="chip-cliente">Sin nombre</span>
+          <span class="vars-cta__meta">
+            <span id="chip-asesora">Guadalupe</span>
+            <span aria-hidden="true">·</span>
+            <span id="chip-catalogo">Innova Schools</span>
+          </span>
+          <span class="vars-cta__hint" id="vars-cta-hint">
+            Toca para completar o cambiar los datos
+          </span>
         </button>
       </section>
 

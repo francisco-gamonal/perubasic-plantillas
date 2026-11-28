@@ -14,6 +14,7 @@ export function createUI(root, callbacks) {
     chipCliente: root.querySelector("#chip-cliente"),
     chipAsesora: root.querySelector("#chip-asesora"),
     chipCatalogo: root.querySelector("#chip-catalogo"),
+    varsCtaHint: root.querySelector("#vars-cta-hint"),
     btnEditVars: root.querySelector("#btn-edit-vars"),
     btnEditMsg: root.querySelector("#btn-edit-msg"),
     btnCopy: root.querySelector("#btn-copy"),
@@ -44,9 +45,19 @@ export function createUI(root, callbacks) {
     const msg = state.messages[activeIndex];
     const rendered = applyVars(msg.body, state.vars);
 
-    els.chipCliente.textContent = state.vars.cliente.trim() || "Sin nombre";
+    const cliente = state.vars.cliente.trim();
+    const hasCliente = Boolean(cliente);
+
+    els.chipCliente.textContent = cliente || "Sin nombre del cliente";
     els.chipAsesora.textContent = state.vars.asesora.trim() || "Sin asesora";
     els.chipCatalogo.textContent = state.vars.catalogo.trim() || "Sin catálogo";
+
+    els.btnEditVars.classList.toggle("vars-cta--empty", !hasCliente);
+    if (els.varsCtaHint) {
+      els.varsCtaHint.textContent = hasCliente
+        ? "Toca para cambiar los datos"
+        : "Toca para completar los datos del cliente";
+    }
 
     els.previewLabel.textContent = `Mensaje ${activeIndex + 1} de ${total} · ${msg.label}`;
     els.previewBody.textContent = rendered;

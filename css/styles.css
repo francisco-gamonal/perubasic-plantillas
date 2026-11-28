@@ -124,58 +124,104 @@ body {
   color: var(--pb-muted);
 }
 
-/* Variables chips */
+/* Datos del cliente — CTA a ancho completo */
 .vars-bar {
   padding: 0.65rem 1.15rem 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
 }
 
-.chips {
+.vars-cta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  text-align: left;
+  border: 2px solid var(--pb-navy);
+  border-radius: 1rem;
+  padding: 1rem 1.05rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--pb-navy) 10%, #fff) 0%,
+    var(--pb-surface) 100%
+  );
+  color: var(--pb-ink);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(30, 58, 95, 0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.vars-cta:active {
+  transform: scale(0.985);
+}
+
+.vars-cta:focus-visible {
+  outline: 2px solid var(--pb-navy);
+  outline-offset: 2px;
+}
+
+.vars-cta--empty {
+  border-color: var(--pb-teal);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--pb-teal) 14%, #fff) 0%,
+    var(--pb-surface) 100%
+  );
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.14);
+}
+
+.vars-cta__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.vars-cta__title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--pb-navy);
+}
+
+.vars-cta--empty .vars-cta__title {
+  color: var(--pb-teal);
+}
+
+.vars-cta__action {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--pb-navy);
+  color: #fff;
+}
+
+.vars-cta--empty .vars-cta__action {
+  background: var(--pb-teal);
+}
+
+.vars-cta__name {
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.vars-cta__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.chip {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.05rem;
-  padding: 0.45rem 0.7rem;
-  border-radius: 0.65rem;
-  background: var(--pb-surface);
-  border: 1px solid var(--pb-line);
-  min-width: 0;
-  max-width: 100%;
-}
-
-.chip small {
-  font-size: 0.65rem;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
   color: var(--pb-muted);
   font-weight: 500;
 }
 
-.chip strong {
-  font-size: 0.85rem;
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 9.5rem;
-}
-
-.link-btn {
-  align-self: flex-start;
-  border: 0;
-  background: transparent;
-  color: var(--pb-navy);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.15rem 0;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
+.vars-cta__hint {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  color: var(--pb-muted);
 }
 
 /* Steps */

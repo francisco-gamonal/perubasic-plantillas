@@ -1,5 +1,10 @@
 import { STORAGE_KEY, createDefaultState, DEFAULT_MESSAGES } from "./templates.js";
 
+/**
+ * Carga el estado respetando siempre lo guardado en localStorage.
+ * Los textos de mensajes ya personalizados no se sobrescriben con defaults
+ * al desplegar una nueva versión de la app.
+ */
 export function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -22,17 +27,28 @@ function mergeMessages(defaults, saved) {
     return defaults.map((m) => ({ ...m }));
   }
 
-  const byId = new Map(saved.map((m) => [m.id, m]));
+  const defaultsById = new Map(defaults.map((m) => [m.id, m]));
+  const seen = new Set();
 
-  return defaults.map((def) => {
-    const existing = byId.get(def.id);
-    if (!existing) return { ...def };
-    return {
-      id: def.id,
-      label: existing.label || def.label,
-      body: typeof existing.body === "string" ? existing.body : def.body,
-    };
-  });
+  // Prioridad: lo que el usuario ya tiene guardado
+  const fromSaved = saved
+    .filter((m) => m && typeof m.id === "string" && typeof m.body === "string")
+    .map((m) => {
+      seen.add(m.id);
+      const fallback = defaultsById.get(m.id);
+      return {
+        id: m.id,
+        label: m.label || fallback?.label || "Mensaje",
+        body: m.body,
+      };
+    });
+
+  // Solo agrega mensajes nuevos del código que aún no existan en storage
+  const fromDefaults = defaults
+    .filter((m) => !seen.has(m.id))
+    .map((m) => ({ ...m }));
+
+  return [...fromSaved, ...fromDefaults];
 }
 
 export function saveState(state) {
