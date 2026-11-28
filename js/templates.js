@@ -1,0 +1,82 @@
+/**
+ * Plantillas por defecto y variables de personalización.
+ * Placeholders: {{cliente}}, {{asesora}}, {{catalogo}}, {{url_catalogo}}, {{url_tiktok}}
+ */
+
+export const STORAGE_KEY = "perubasic.whatsapp.templates.v1";
+
+export const DEFAULT_VARS = {
+  cliente: "",
+  asesora: "Guadalupe",
+  catalogo: "Innova Schools",
+  url_catalogo:
+    "https://perubasic.my.canva.site/catalogo-innova-schools-2026",
+  url_tiktok:
+    "https://www.tiktok.com/@perubasic?_r=1&_t=ZS-9BTw0kTQAAj",
+};
+
+export const DEFAULT_MESSAGES = [
+  {
+    id: "m1",
+    label: "Saludo",
+    body: `Hola 👋🏻 buen dia
+Te saluda {{asesora}}
+ 🙋🏻‍♀️`,
+  },
+  {
+    id: "m2",
+    label: "Presentación",
+    body: `Me podrías brindar tu nombre para una atención más personalizada?
+Mucho gusto {{cliente}} 🙂
+
+Te comparto nuestro catálogo de uniformes {{catalogo}}. Encontrarás las prendas disponibles, sus precios y toda la información para que puedas revisar con tranquilidad.
+
+Cualquier duda que tengas, estoy aquí para ayudarte. 💚`,
+  },
+  {
+    id: "m3",
+    label: "Catálogo",
+    body: `Mientras tanto...
+
+Te comparto nuestro catálogo de uniformes {{catalogo}}. Encontrarás las prendas disponibles, sus precios y toda la información para que puedas revisar con tranquilidad.
+
+Cualquier duda que tengas, estoy aquí para ayudarte. 💚`,
+  },
+  {
+    id: "m4",
+    label: "Link",
+    body: `{{url_catalogo}}`,
+  },
+  {
+    id: "m5",
+    label: "TikTok",
+    body: `¡Y tenemos algo más para ti! 💙
+
+También puedes seguirnos en TikTok. Compartimos consejos, recomendaciones y pequeños trucos para cuidar los uniformes y mantenerlos en buen estado por más tiempo.
+
+¡Nos encantará tenerte por allí! 😊
+
+👉 {{url_tiktok}}`,
+  },
+];
+
+/**
+ * Reemplaza {{clave}} con el valor de vars.
+ * Si el valor está vacío, deja un marcador visible.
+ */
+export function applyVars(text, vars) {
+  return text.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+    const value = vars[key];
+    if (value == null || String(value).trim() === "") {
+      return `‹${key}›`;
+    }
+    return String(value);
+  });
+}
+
+export function createDefaultState() {
+  return {
+    vars: { ...DEFAULT_VARS },
+    messages: DEFAULT_MESSAGES.map((m) => ({ ...m })),
+  };
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1e3a5f" />
+    <meta
+      name="description"
+      content="Plantillas WhatsApp personalizables para PeruBasic"
+    />
+    <title>PeruBasic · Plantillas WhatsApp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              pb: {
+                navy: "#1e3a5f",
+                teal: "#0f766e",
+                bg: "#f5f8f7",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div class="app-header__row">
+          <h1 class="app-header__title">PeruBasic</h1>
+          <span class="app-header__pill" id="msg-count">5 mensajes</span>
+        </div>
+        <p class="app-header__hint">Personaliza y copia en orden</p>
+      </header>
+
+      <section class="vars-bar" aria-label="Datos de personalización">
+        <div class="chips">
+          <div class="chip">
+            <small>Cliente</small>
+            <strong id="chip-cliente">Sin nombre</strong>
+          </div>
+          <div class="chip">
+            <small>Asesora</small>
+            <strong id="chip-asesora">Guadalupe</strong>
+          </div>
+          <div class="chip">
+            <small>Catálogo</small>
+            <strong id="chip-catalogo">Innova Schools</strong>
+          </div>
+        </div>
+        <button type="button" class="link-btn" id="btn-edit-vars">
+          Editar datos
+        </button>
+      </section>
+
+      <nav class="steps" id="steps" aria-label="Mensajes"></nav>
+
+      <article class="preview" aria-live="polite">
+        <div class="preview__label" id="preview-label">Mensaje 1 de 5</div>
+        <p class="preview__body" id="preview-body"></p>
+      </article>
+
+      <div class="actions">
+        <button type="button" class="btn btn--ghost" id="btn-edit-msg">
+          Editar texto
+        </button>
+        <button type="button" class="btn btn--primary" id="btn-copy">
+          Copiar
+        </button>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn btn--ghost" id="btn-prev">
+          Anterior
+        </button>
+        <button type="button" class="btn btn--ghost" id="btn-next">
+          Siguiente
+        </button>
+      </div>
+
+      <div class="progress" aria-hidden="true">
+        <span class="progress__bar" id="progress-bar"></span>
+      </div>
+
+      <!-- Datos -->
+      <dialog id="dialog-vars" aria-labelledby="vars-title">
+        <form class="dialog__inner" id="form-vars">
+          <h2 class="dialog__title" id="vars-title">Datos del mensaje</h2>
+          <p class="dialog__hint">
+            Se guardan en este dispositivo y se aplican a todas las plantillas.
+          </p>
+
+          <div class="field">
+            <label for="var-cliente">Nombre del cliente</label>
+            <input
+              id="var-cliente"
+              name="cliente"
+              type="text"
+              autocomplete="name"
+              placeholder="Sandra"
+            />
+          </div>
+          <div class="field">
+            <label for="var-asesora">Quien atiende</label>
+            <input
+              id="var-asesora"
+              name="asesora"
+              type="text"
+              placeholder="Guadalupe"
+            />
+          </div>
+          <div class="field">
+            <label for="var-catalogo">Nombre del catálogo</label>
+            <input
+              id="var-catalogo"
+              name="catalogo"
+              type="text"
+              placeholder="Innova Schools"
+            />
+          </div>
+          <div class="field">
+            <label for="var-url-catalogo">Link del catálogo</label>
+            <input
+              id="var-url-catalogo"
+              name="url_catalogo"
+              type="url"
+              inputmode="url"
+              placeholder="https://…"
+            />
+          </div>
+          <div class="field">
+            <label for="var-url-tiktok">Link de TikTok</label>
+            <input
+              id="var-url-tiktok"
+              name="url_tiktok"
+              type="url"
+              inputmode="url"
+              placeholder="https://…"
+            />
+          </div>
+
+          <div class="dialog__actions">
+            <button
+              type="button"
+              class="btn btn--ghost"
+              data-close="dialog-vars"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn--primary">Guardar</button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- Editar mensaje -->
+      <dialog id="dialog-msg" aria-labelledby="msg-title">
+        <form class="dialog__inner" id="form-msg">
+          <h2 class="dialog__title" id="msg-title">Editar mensaje</h2>
+          <p class="dialog__hint">
+            Usa
+            <code>{{cliente}}</code>,
+            <code>{{asesora}}</code>,
+            <code>{{catalogo}}</code>,
+            <code>{{url_catalogo}}</code>
+            o
+            <code>{{url_tiktok}}</code>
+            donde quieras personalizar.
+          </p>
+
+          <div class="field">
+            <label for="msg-body">Texto de la plantilla</label>
+            <textarea id="msg-body" name="body" spellcheck="true"></textarea>
+          </div>
+
+          <div class="dialog__actions dialog__actions--triple">
+            <button
+              type="button"
+              class="btn btn--ghost"
+              data-close="dialog-msg"
+            >
+              Cancelar
+            </button>
+            <button type="button" class="btn btn--ghost" id="btn-reset-msg">
+              Restaurar
+            </button>
+            <button type="submit" class="btn btn--teal">Guardar</button>
+          </div>
+        </form>
+      </dialog>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
