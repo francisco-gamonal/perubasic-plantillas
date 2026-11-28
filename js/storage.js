@@ -3,7 +3,7 @@ import {
   createDefaultState,
   DEFAULT_MESSAGES,
   migrateStaticGreeting,
-} from "./templates.js";
+} from "./templates.js?v=6";
 
 /**
  * Carga el estado respetando siempre lo guardado en localStorage.
@@ -34,7 +34,8 @@ export function loadState() {
     if (changed) saveState(state);
 
     return state;
-  } catch {
+  } catch (err) {
+    console.error("No se pudo cargar el estado guardado", err);
     return createDefaultState();
   }
 }

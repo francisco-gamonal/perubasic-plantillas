@@ -1,4 +1,4 @@
-import { applyVars } from "./templates.js";
+import { applyVars } from "./templates.js?v=6";
 
 /**
  * Capa de UI: render y binding de eventos.
@@ -41,16 +41,28 @@ export function createUI(root, callbacks) {
   }
 
   function render(state, activeIndex) {
-    const total = state.messages.length;
-    const msg = state.messages[activeIndex];
-    const rendered = applyVars(msg.body, state.vars);
+    const messages = Array.isArray(state?.messages) ? state.messages : [];
+    const total = messages.length;
+    if (!total) {
+      els.previewLabel.textContent = "Sin mensajes";
+      els.previewBody.textContent =
+        "No hay plantillas cargadas. Recarga la página.";
+      els.steps.replaceChildren();
+      return;
+    }
 
-    const cliente = state.vars.cliente.trim();
+    const safeIndex = Math.min(Math.max(activeIndex, 0), total - 1);
+    const msg = messages[safeIndex];
+    const rendered = applyVars(msg?.body || "", state.vars || {});
+
+    const vars = state.vars || {};
+    const cliente = String(vars.cliente || "").trim();
     const hasCliente = Boolean(cliente);
 
     els.chipCliente.textContent = cliente || "Sin nombre del cliente";
-    els.chipAsesora.textContent = state.vars.asesora.trim() || "Sin asesora";
-    els.chipCatalogo.textContent = state.vars.catalogo.trim() || "Sin catálogo";
+    els.chipAsesora.textContent = String(vars.asesora || "").trim() || "Sin asesora";
+    els.chipCatalogo.textContent =
+      String(vars.catalogo || "").trim() || "Sin catálogo";
 
     els.btnEditVars.classList.toggle("vars-cta--empty", !hasCliente);
     if (els.varsCtaHint) {
@@ -59,27 +71,27 @@ export function createUI(root, callbacks) {
         : "Toca para completar los datos del cliente";
     }
 
-    els.previewLabel.textContent = `Mensaje ${activeIndex + 1} de ${total} · ${msg.label}`;
+    els.previewLabel.textContent = `Mensaje ${safeIndex + 1} de ${total} · ${msg.label || "Mensaje"}`;
     els.previewBody.textContent = rendered;
 
-    const pct = ((activeIndex + 1) / total) * 100;
+    const pct = ((safeIndex + 1) / total) * 100;
     els.progressBar.style.width = `${pct}%`;
 
     els.steps.replaceChildren();
-    state.messages.forEach((m, i) => {
+    messages.forEach((m, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className =
-        "step-btn" + (i === activeIndex ? " step-btn--active" : "");
+        "step-btn" + (i === safeIndex ? " step-btn--active" : "");
       btn.textContent = String(i + 1);
-      btn.setAttribute("aria-label", `Mensaje ${i + 1}: ${m.label}`);
-      btn.setAttribute("aria-current", i === activeIndex ? "step" : "false");
+      btn.setAttribute("aria-label", `Mensaje ${i + 1}: ${m.label || "Mensaje"}`);
+      btn.setAttribute("aria-current", i === safeIndex ? "step" : "false");
       btn.addEventListener("click", () => callbacks.onSelectStep(i));
       els.steps.appendChild(btn);
     });
 
-    els.btnPrev.disabled = activeIndex === 0;
-    els.btnNext.disabled = activeIndex === total - 1;
+    els.btnPrev.disabled = safeIndex === 0;
+    els.btnNext.disabled = safeIndex === total - 1;
   }
 
   function openVarsDialog(vars) {

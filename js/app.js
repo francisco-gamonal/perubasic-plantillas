@@ -1,7 +1,7 @@
-import { applyVars, DEFAULT_MESSAGES } from "./templates.js";
-import { loadState, saveState } from "./storage.js";
-import { createUI, copyText } from "./ui.js";
-import { initPwa } from "./pwa.js";
+import { applyVars, DEFAULT_MESSAGES } from "./templates.js?v=6";
+import { loadState, saveState } from "./storage.js?v=6";
+import { createUI, copyText } from "./ui.js?v=6";
+import { initPwa } from "./pwa.js?v=6";
 
 const root = document.documentElement;
 const appRoot = document.getElementById("app");
