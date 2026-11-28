@@ -2,8 +2,16 @@ import {
   STORAGE_KEY,
   createDefaultState,
   DEFAULT_MESSAGES,
-  migrateStaticGreeting,
-} from "./templates.js?v=6";
+} from "./templates.js?v=7";
+
+/** Migración local: no depende de exports de templates.js (evita caché rota). */
+function migrateStaticGreeting(text) {
+  if (typeof text !== "string" || text.includes("{{saludo}}")) return text;
+  return text.replace(
+    /\bbuen(?:os)?\s+d[ií]as?\b|\bbuenas\s+tardes\b|\bbuenas\s+noches\b/gi,
+    "{{saludo}}"
+  );
+}
 
 /**
  * Carga el estado respetando siempre lo guardado en localStorage.

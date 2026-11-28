@@ -1,15 +1,15 @@
 /* Service worker PeruBasic Plantillas */
-const CACHE = "perubasic-plantillas-v6";
+const CACHE = "perubasic-plantillas-v7";
 
 const ASSETS = [
   "./",
   "./index.html",
   "./css/styles.css",
-  "./js/app.js?v=6",
-  "./js/ui.js?v=6",
-  "./js/storage.js?v=6",
-  "./js/templates.js?v=6",
-  "./js/pwa.js?v=6",
+  "./js/app.js?v=7",
+  "./js/ui.js?v=7",
+  "./js/storage.js?v=7",
+  "./js/templates.js?v=7",
+  "./js/pwa.js?v=7",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
