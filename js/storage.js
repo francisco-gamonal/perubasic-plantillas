@@ -2,7 +2,7 @@ import {
   STORAGE_KEY,
   createDefaultState,
   DEFAULT_MESSAGES,
-} from "./templates.js?v=7";
+} from "./templates.js?v=8";
 
 /** Migración local: no depende de exports de templates.js (evita caché rota). */
 function migrateStaticGreeting(text) {

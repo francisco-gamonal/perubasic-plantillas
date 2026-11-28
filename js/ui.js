@@ -1,4 +1,4 @@
-import { applyVars } from "./templates.js?v=7";
+import { applyVars } from "./templates.js?v=8";
 
 /**
  * Capa de UI: render y binding de eventos.

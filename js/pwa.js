@@ -1,5 +1,7 @@
 /**
  * Registro del service worker + banner de instalación.
+ * En localhost no se registra SW para no pelear con la caché en desarrollo.
+ * localStorage (avance del usuario) nunca se borra desde aquí.
  */
 
 const DISMISS_KEY = "perubasic.pwa.install.dismissed";
@@ -9,13 +11,54 @@ export function initPwa({ onToast } = {}) {
   setupInstallBanner(onToast);
 }
 
+function isLocalHost() {
+  const host = location.hostname;
+  return host === "localhost" || host === "127.0.0.1" || host === "::1";
+}
+
 function registerServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
 
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {
-      // Silencioso: la app sigue funcionando sin SW
+  // Desarrollo local: sin SW. Además limpia uno viejo si quedó registrado.
+  if (isLocalHost()) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((reg) => reg.unregister());
+      });
+      if (window.caches?.keys) {
+        caches.keys().then((keys) =>
+          Promise.all(
+            keys
+              .filter((k) => k.startsWith("perubasic-plantillas-"))
+              .map((k) => caches.delete(k))
+          )
+        );
+      }
     });
+    return;
+  }
+
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js", { scope: "./" })
+      .then((reg) => {
+        // Si hay SW nuevo esperando, actívalo (no toca localStorage)
+        if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
+        reg.addEventListener("updatefound", () => {
+          const worker = reg.installing;
+          if (!worker) return;
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "installed" && navigator.serviceWorker.controller) {
+              // Nueva versión lista: recarga suave una vez
+              // Los datos en localStorage se conservan
+              location.reload();
+            }
+          });
+        });
+      })
+      .catch(() => {
+        // Silencioso: la app sigue funcionando sin SW
+      });
   });
 }
 
@@ -28,6 +71,12 @@ function setupInstallBanner(onToast) {
   if (!banner || !btnInstall || !btnDismiss) return;
 
   if (isStandalone() || localStorage.getItem(DISMISS_KEY) === "1") {
+    banner.hidden = true;
+    return;
+  }
+
+  // En local no insistimos con instalar PWA
+  if (isLocalHost()) {
     banner.hidden = true;
     return;
   }

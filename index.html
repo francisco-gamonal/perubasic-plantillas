@@ -233,6 +233,31 @@
       <div id="toast" class="toast" role="status" hidden></div>
     </div>
 
-    <script type="module" src="./js/app.js?v=7"></script>
+    <script>
+      /* En local: quita SW/caché de app sin tocar localStorage (tu avance). */
+      (function () {
+        var host = location.hostname;
+        var local =
+          host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+        if (!local) return;
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            regs.forEach(function (reg) {
+              reg.unregister();
+            });
+          });
+        }
+        if (window.caches && caches.keys) {
+          caches.keys().then(function (keys) {
+            keys.forEach(function (key) {
+              if (key.indexOf("perubasic-plantillas-") === 0) {
+                caches.delete(key);
+              }
+            });
+          });
+        }
+      })();
+    </script>
+    <script type="module" src="./js/app.js?v=8"></script>
   </body>
 </html>

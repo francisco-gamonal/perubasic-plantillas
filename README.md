@@ -68,6 +68,8 @@ python3 -m http.server 8080
 
 Abre [http://localhost:8080](http://localhost:8080).
 
+En localhost **no se registra** el service worker, para que los cambios de código se vean al recargar sin borrar nada. Tu avance (cliente, textos editados) vive en `localStorage` y **no se pierde** al actualizar la app: no uses “Clear site data”; con una recarga normal basta.
+
 ## Deploy (GitHub Pages)
 
 1. Sube el repo a GitHub
