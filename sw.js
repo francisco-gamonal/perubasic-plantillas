@@ -1,5 +1,5 @@
 /* Service worker PeruBasic Plantillas */
-const CACHE = "perubasic-plantillas-v4";
+const CACHE = "perubasic-plantillas-v5";
 
 const ASSETS = [
   "./",

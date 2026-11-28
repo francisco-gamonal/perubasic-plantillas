@@ -61,11 +61,18 @@ También puedes seguirnos en TikTok. Compartimos consejos, recomendaciones y peq
   },
 ];
 
-/** Saludo según hora local del dispositivo. */
+/**
+ * Saludo según hora local del dispositivo.
+ * 05:30–11:59 buenos días · 12:00–18:29 buenas tardes · 18:30–05:29 buenas noches
+ */
 export function greetingForNow(date = new Date()) {
-  const hour = date.getHours();
-  if (hour >= 5 && hour < 12) return "buenos días";
-  if (hour >= 12 && hour < 19) return "buenas tardes";
+  const minutes = date.getHours() * 60 + date.getMinutes();
+  const morningStart = 5 * 60 + 30; // 05:30
+  const afternoonStart = 12 * 60; // 12:00
+  const nightStart = 18 * 60 + 30; // 18:30
+
+  if (minutes >= morningStart && minutes < afternoonStart) return "buenos días";
+  if (minutes >= afternoonStart && minutes < nightStart) return "buenas tardes";
   return "buenas noches";
 }
 
